@@ -1,0 +1,17 @@
+# Emanuel — Joca (protótipo inicial)
+
+Esta pasta contém uma primeira demonstração visual da tela do Emanuel.
+
+## Teste
+Abra `index.html` em um navegador. Digite qualquer palavra no campo de chave de demonstração para entrar. Isso **não é autenticação real**.
+
+## Instalação como PWA
+Para instalar como aplicativo, publique os arquivos em um endereço HTTPS e abra esse endereço no Chrome do Android. Use o menu do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”, conforme aparecer.
+
+## Limitações desta versão
+- Não há conexão com um modelo de IA; as respostas são demonstrativas.
+- Não há autenticação segura nem chave secreta real.
+- Não há sincronização, memória de 72 horas, voz ou reconhecimento de voz.
+- Não insira senhas reais nem informações privadas neste protótipo.
+
+Essas funções exigem implementação e testes próprios antes de uso real.

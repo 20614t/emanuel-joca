@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b27">
+<title>Emanuel — Joca</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#101a18;--panel:#192724;--panel2:#22332e;--ink:#f2f4ed;--muted:#b7c4bc;--gold:#d7b875;--line:#344840}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#243b34 0,#101a18 55%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+main{max-width:720px;margin:auto;padding:22px 16px 36px}.brand{text-align:center;padding:18px 8px 22px}.mark{width:58px;height:58px;border:1px solid var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold);font-size:28px}.brand h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.08em;margin:0;font-size:32px}.brand p{color:var(--muted);margin:7px 0 0}.tag{display:inline-block;border:1px solid #806d45;color:#ead6a6;border-radius:30px;padding:6px 12px;font-size:12px;margin-top:12px}
+.card{background:linear-gradient(160deg,#1d302b,#17231f);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:17px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,textarea{width:100%;background:#0e1815;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--ink);font:inherit}button{border:0;border-radius:13px;padding:13px 16px;background:var(--gold);color:#17211d;font-weight:700;font:inherit;cursor:pointer}button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5}.wide{width:100%;margin-top:12px}.hidden{display:none!important}.hint{color:var(--muted);font-size:12px;line-height:1.5}.greeting{color:#ead6a6;font-family:Georgia,serif;font-size:21px}.chat{height:300px;overflow:auto;background:#0d1714;border:1px solid var(--line);border-radius:14px;padding:12px}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;margin:8px 0;line-height:1.45;white-space:pre-wrap}.joca{background:#233a32;border:1px solid #385448}.you{background:#3a3528;margin-left:auto}.compose{display:flex;gap:8px;margin-top:10px}.compose input{min-width:0}.compose button{flex:none}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}.small{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#87978e;font-size:11px;padding:16px 8px}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="mark">✦</div><h1>EMANUEL</h1><p>Seu espaço de conversa</p><div class="tag">Seu parceiro aqui dentro: JOCA</div></header>
+<section class="card" id="login">
+<h2>Entrada do Emanuel</h2>
+<p class="hint">Protótipo de interface. A autenticação real e a chave secreta ainda precisam ser implementadas com segurança. Não use uma senha pessoal nesta demonstração.</p>
+<label for="demoKey">Chave de demonstração</label>
+<input id="demoKey" type="password" placeholder="Digite qualquer palavra para testar" autocomplete="off">
+<button class="wide" id="enter">Entrar no Emanuel</button>
+</section>
+<section class="card hidden" id="workspace">
+<div class="greeting" id="hello">Bom dia!</div>
+<p class="hint">Eu sou o Joca. Como posso ajudar?</p>
+<div class="row" style="margin:14px 0">
+<button class="secondary" data-greet="Quem como Deus?">Quem como Deus?</button>
+<button class="secondary" data-greet="Salve Maria!">Salve Maria!</button>
+</div>
+<div class="chat" id="chat" aria-live="polite">
+<div class="bubble joca">Olá! Sou o Joca, seu parceiro dentro do Emanuel. Esta primeira versão é uma demonstração: ainda não estou conectado a um serviço de inteligência artificial.</div>
+</div>
+<form class="compose" id="sendForm"><input id="message" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem"><button type="submit">Enviar</button></form>
+<p class="hint">A conversa nesta demonstração não é enviada a uma IA nem salva como memória de 72 horas. Voz, pesquisa e memória serão integradas em etapas futuras.</p>
+<button class="secondary wide" id="exit">Sair</button>
+</section>
+<section class="card">
+<h2>Saudações do Joca</h2>
+<p class="hint">“Quem como Deus?” — “Ninguém como Deus!”</p>
+<p class="hint">“Salve Maria!” — “Salve Maria!”</p>
+<p class="hint">Também teremos bom dia, boa tarde e boa noite, com respostas que poderão ser personalizadas.</p>
+</section>
+<div class="footer">Emanuel • Joca • Protótipo inicial</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function addBubble(text,who){const b=document.createElement('div');b.className='bubble '+who;b.textContent=text;$('#chat').appendChild(b);$('#chat').scrollTop=$('#chat').scrollHeight;}
+function greeting(){const h=new Date().getHours();return h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!';}
+$('#hello').textContent=greeting();
+$('#enter').addEventListener('click',()=>{if(!$('#demoKey').value.trim()){alert('Digite uma palavra qualquer para testar.');return;}$('#login').classList.add('hidden');$('#workspace').classList.remove('hidden');$('#demoKey').value='';});
+$('#exit').addEventListener('click',()=>{$('#workspace').classList.add('hidden');$('#login').classList.remove('hidden');});
+document.querySelectorAll('[data-greet]').forEach(btn=>btn.addEventListener('click',()=>{const phrase=btn.dataset.greet;addBubble(phrase,'you');addBubble(phrase==='Quem como Deus?'?'Ninguém como Deus!':'Salve Maria!','joca');}));
+$('#sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#message').value.trim();if(!v)return;addBubble(v,'you');$('#message').value='';addBubble('Recebi sua mensagem nesta demonstração. Quando conectarmos o serviço de IA, poderei responder de forma inteligente.','joca');});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

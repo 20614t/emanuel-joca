@@ -1,0 +1,10 @@
+{
+  "name": "Emanuel — Joca",
+  "short_name": "Emanuel",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101a18",
+  "theme_color": "#172b27",
+  "description": "Protótipo do aplicativo Emanuel com o assistente Joca."
+}
