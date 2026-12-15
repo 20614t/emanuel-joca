@@ -195,6 +195,36 @@ $("#exit").addEventListener("click", async () => {
   }
   showLogin();
 });
+  $("#changePassword").addEventListener("click", async () => {
+  const password = $("#newPassword").value;
+  const confirmation = $("#confirmPassword").value;
+  const status = $("#passwordStatus");
+
+  if (password.length < 6) {
+    status.textContent = "A senha precisa ter pelo menos 6 caracteres.";
+    return;
+  }
+
+  if (password !== confirmation) {
+    status.textContent = "As senhas não são iguais.";
+    return;
+  }
+
+  status.textContent = "Atualizando sua senha...";
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    status.textContent = "Não foi possível atualizar: " + error.message;
+    return;
+  }
+
+  $("#newPassword").value = "";
+  $("#confirmPassword").value = "";
+  status.textContent = "Senha alterada com sucesso!";
+});
 
 document.querySelectorAll("[data-greet]").forEach(btn => {
   btn.addEventListener("click", () => {
