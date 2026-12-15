@@ -29,9 +29,24 @@ body{
 main{max-width:720px;margin:auto;padding:22px 16px 36px}
 .brand{text-align:center;padding:18px 8px 22px}
 .mark{
-  width:58px;height:58px;border:1px solid var(--gold);
-  border-radius:18px;display:grid;place-items:center;
-  margin:0 auto 12px;color:var(--gold);font-size:28px;
+  width:58px;
+  height:58px;
+  border:1px solid var(--gold);
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 12px;
+  font-size:0;
+  position:relative;
+}
+
+.mark::before{
+  content:"";
+  width:36px;
+  height:36px;
+  background:
+    linear-gradient(#c7ad76,#c7ad76) center / 7px 36px no-repeat,
+    linear-gradient(#c7ad76,#c7ad76) center 10px / 26px 7px no-repeat;
 }
 .brand h1{
   font-family:Georgia,serif;font-weight:500;
