@@ -435,6 +435,7 @@ const SpeechRecognition =
 
 let recognition = null;
 
+
 function speakReply(text){
   if(!("speechSynthesis" in window)){
     voiceStatus.textContent = "Leitura de voz indisponível.";
@@ -443,9 +444,30 @@ function speakReply(text){
 
   window.speechSynthesis.cancel();
 
+  const voices = window.speechSynthesis.getVoices();
+
+  const brazilianVoices = voices.filter(voice =>
+    voice.lang.toLowerCase() === "pt-br"
+  );
+
+  const preferredVoice =
+    brazilianVoices.find(voice =>
+      /natural|neural|enhanced|premium/i.test(voice.name)
+    ) ||
+    brazilianVoices.find(voice =>
+      /brasil|brazil|portugu[eê]s/i.test(voice.name)
+    ) ||
+    brazilianVoices[0];
+
   const utterance = new SpeechSynthesisUtterance(text);
+
   utterance.lang = "pt-BR";
-  utterance.rate = 1;
+  utterance.rate = 0.92;
+  utterance.pitch = 0.95;
+
+  if(preferredVoice){
+    utterance.voice = preferredVoice;
+  }
 
   utterance.onstart = () => {
     voiceStatus.textContent = "Joca está falando...";
