@@ -21,6 +21,15 @@ h2{font-size:17px;margin:0 0 12px}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
 input{width:100%;background:#0e1815;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--ink);font:inherit}
 button{border:0;border-radius:13px;padding:13px 16px;background:var(--gold);color:#17211d;font-weight:700;font:inherit;cursor:pointer}
+  <div class="card">
+  <h2>Alterar minha senha</h2>
+  <label for="newPassword">Nova senha</label>
+  <input id="newPassword" type="password" minlength="6" autocomplete="new-password">
+  <label for="confirmPassword">Confirmar nova senha</label>
+  <input id="confirmPassword" type="password" minlength="6" autocomplete="new-password">
+  <button class="wide" id="changePassword" type="button">Salvar nova senha</button>
+  <div class="status" id="passwordStatus" role="status"></div>
+</div>
 button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:wait}
 .wide{width:100%;margin-top:12px}
