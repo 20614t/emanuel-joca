@@ -102,6 +102,16 @@ button:focus-visible,input:focus-visible{
 .you{background:#3a3528;margin-left:auto}
 .compose{display:flex;gap:8px;margin-top:10px}
 .compose input{min-width:0}
+  .compose #micButton{
+  min-width:48px;
+  padding:13px 12px;
+}
+.voice-status{
+  min-height:18px;
+  margin:7px 2px 0;
+  color:var(--muted);
+  font-size:12px;
+}
 .compose button{flex:none}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
@@ -164,9 +174,13 @@ button:focus-visible,input:focus-visible{
       aria-label="Mensagem"
       required
     >
-    <button id="sendButton" type="submit">Enviar</button>
+   
   </form>
-
+<button id="micButton" class="secondary" type="button">🎙️</button>
+<button id="sendButton" type="submit">Enviar</button>
+  <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">
+  Toque no microfone para falar. As respostas serão lidas em voz alta.
+</p>
   <p class="hint">
     Sua conversa utiliza uma conexão segura com a inteligência artificial.
     A memória de 72 horas será integrada em uma próxima etapa.
@@ -412,7 +426,85 @@ $("#passwordForm").addEventListener("submit", async event => {
   }
 });
 
-// SAUDAÇÕES
+// CONVERSA POR VOZ
+const micButton = $("#micButton");
+const voiceStatus = $("#voiceStatus");
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+
+function speakReply(text){
+  if(!("speechSynthesis" in window)){
+    voiceStatus.textContent = "Leitura de voz indisponível.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "pt-BR";
+  utterance.rate = 1;
+
+  utterance.onstart = () => {
+    voiceStatus.textContent = "Joca está falando...";
+  };
+
+  utterance.onend = () => {
+    voiceStatus.textContent = "Pode falar novamente!";
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+if(SpeechRecognition){
+  recognition = new SpeechRecognition();
+  recognition.lang = "pt-BR";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    micButton.textContent = "🔴";
+    voiceStatus.textContent = "Estou ouvindo você...";
+  };
+
+  recognition.onresult = event => {
+    const transcript = event.results[0][0].transcript.trim();
+
+    if(!transcript) return;
+
+    $("#message").value = transcript;
+    voiceStatus.textContent = "Entendi! Enviando sua mensagem...";
+    $("#sendForm").requestSubmit();
+  };
+
+  recognition.onerror = event => {
+    voiceStatus.textContent =
+      event.error === "not-allowed"
+        ? "Permita o acesso ao microfone no navegador."
+        : "Não consegui ouvir. Tente novamente.";
+  };
+
+  recognition.onend = () => {
+    micButton.textContent = "🎙️";
+  };
+
+  micButton.addEventListener("click", () => {
+    try{
+      window.speechSynthesis.cancel();
+      recognition.start();
+    }catch(error){
+      voiceStatus.textContent = "Aguarde um instante e tente novamente.";
+    }
+  });
+
+}else{
+  micButton.disabled = true;
+  voiceStatus.textContent =
+    "Reconhecimento de voz indisponível neste navegador.";
+}
+  // SAUDAÇÕES
 document.querySelectorAll("[data-greet]").forEach(button => {
   button.addEventListener("click", () => {
     const phrase = button.dataset.greet;
@@ -506,7 +598,8 @@ $("#sendForm").addEventListener("submit", async event => {
 
     // Exibe a resposta verdadeira da IA
     addBubble(data.reply, "joca");
-
+    speakReply(data.reply);
+    
   }catch(error){
     loadingBubble.remove();
 
