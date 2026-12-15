@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -80,6 +81,7 @@ button:focus-visible,input:focus-visible{
 .bubble{
   max-width:88%;padding:11px 13px;border-radius:14px;
   margin:8px 0;line-height:1.45;white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 .joca{background:#233a32;border:1px solid #385448}
 .you{background:#3a3528;margin-left:auto}
@@ -135,18 +137,24 @@ button:focus-visible,input:focus-visible{
 
   <div class="chat" id="chat" aria-live="polite">
     <div class="bubble joca">
-      Olá! Estou aqui. Minha conexão com a inteligência artificial será ativada em uma próxima etapa.
+      Olá! Estou aqui. Agora podemos conversar com a inteligência artificial.
     </div>
   </div>
 
   <form class="compose" id="sendForm">
-    <input id="message" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem">
-    <button type="submit">Enviar</button>
+    <input
+      id="message"
+      placeholder="Escreva sua mensagem..."
+      autocomplete="off"
+      aria-label="Mensagem"
+      required
+    >
+    <button id="sendButton" type="submit">Enviar</button>
   </form>
 
   <p class="hint">
-    Esta etapa ativa sua entrada segura. As respostas ainda são demonstrativas;
-    a inteligência artificial e a memória de 72 horas serão integradas depois.
+    Sua conversa utiliza uma conexão segura com a inteligência artificial.
+    A memória de 72 horas será integrada em uma próxima etapa.
   </p>
 
   <section class="card" id="passwordCard">
@@ -213,6 +221,8 @@ function addBubble(text, who){
 
   $("#chat").appendChild(bubble);
   $("#chat").scrollTop = $("#chat").scrollHeight;
+
+  return bubble;
 }
 
 function showWorkspace(user){
@@ -403,22 +413,101 @@ document.querySelectorAll("[data-greet]").forEach(button => {
   });
 });
 
-// ENVIO DE MENSAGENS
-$("#sendForm").addEventListener("submit", event => {
+// ENVIO DE MENSAGENS PARA A INTELIGÊNCIA ARTIFICIAL
+$("#sendForm").addEventListener("submit", async event => {
   event.preventDefault();
 
   const input = $("#message");
+  const button = $("#sendButton");
   const value = input.value.trim();
 
   if(!value) return;
 
+  if(!supabaseClient){
+    addBubble(
+      "O serviço ainda está carregando. Atualize a página e tente novamente.",
+      "joca"
+    );
+    return;
+  }
+
+  // Confere se existe uma sessão autenticada
+  const {data: sessionData, error: sessionError} =
+    await supabaseClient.auth.getSession();
+
+  if(sessionError || !sessionData.session){
+    addBubble(
+      "Sua sessão não está ativa. Entre novamente no Emanuel.",
+      "joca"
+    );
+    showLogin();
+    return;
+  }
+
+  // Mostra a mensagem enviada
   addBubble(value, "you");
   input.value = "";
 
-  addBubble(
-    "Recebi sua mensagem! Minha conexão com a inteligência artificial será ativada na próxima etapa.",
+  // Evita envios repetidos enquanto a IA responde
+  button.disabled = true;
+  input.disabled = true;
+  button.textContent = "Aguarde...";
+
+  const loadingBubble = addBubble(
+    "Estou preparando sua resposta...",
     "joca"
   );
+
+  try{
+    // Chama a Edge Function publicada no Supabase
+    const {data, error} = await supabaseClient.functions.invoke(
+      "emanuel-chat",
+      {
+        body: {
+          message: value
+        }
+      }
+    );
+
+    loadingBubble.remove();
+
+    if(error){
+      console.error("Erro na chamada da função:", error);
+
+      addBubble(
+        "Não consegui me conectar à inteligência artificial agora. Tente novamente em instantes.",
+        "joca"
+      );
+      return;
+    }
+
+    if(!data || typeof data.reply !== "string" || !data.reply.trim()){
+      addBubble(
+        "A conexão foi realizada, mas não recebi uma resposta válida. Tente novamente.",
+        "joca"
+      );
+      return;
+    }
+
+    // Exibe a resposta verdadeira da IA
+    addBubble(data.reply, "joca");
+
+  }catch(error){
+    loadingBubble.remove();
+
+    console.error("Erro ao conversar com Emanuel:", error);
+
+    addBubble(
+      "Ocorreu uma falha na comunicação. Verifique sua internet e tente novamente.",
+      "joca"
+    );
+
+  }finally{
+    button.disabled = false;
+    input.disabled = false;
+    button.textContent = "Enviar";
+    input.focus();
+  }
 });
 
 // INICIAR A APLICAÇÃO
