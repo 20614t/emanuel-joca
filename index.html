@@ -6,38 +6,81 @@
 <meta name="theme-color" content="#172b27">
 <title>Emanuel — Joca</title>
 <link rel="manifest" href="manifest.webmanifest">
+
 <style>
-:root{color-scheme:dark;--panel:#192724;--panel2:#22332e;--ink:#f2f4ed;--muted:#b7c4bc;--gold:#d7b875;--line:#344840}
+:root{
+  color-scheme:dark;
+  --panel:#192724;
+  --panel2:#22332e;
+  --ink:#f2f4ed;
+  --muted:#b7c4bc;
+  --gold:#d7b875;
+  --line:#344840;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#243b34 0,#101a18 55%);font:16px system-ui,sans-serif;color:var(--ink);min-height:100vh}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#243b34 0,#101a18 55%);
+  font:16px system-ui,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+}
 main{max-width:720px;margin:auto;padding:22px 16px 36px}
 .brand{text-align:center;padding:18px 8px 22px}
-.mark{width:58px;height:58px;border:1px solid var(--gold);border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold);font-size:28px}
-.brand h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.08em;margin:0;font-size:32px}
+.mark{
+  width:58px;height:58px;border:1px solid var(--gold);
+  border-radius:18px;display:grid;place-items:center;
+  margin:0 auto 12px;color:var(--gold);font-size:28px;
+}
+.brand h1{
+  font-family:Georgia,serif;font-weight:500;
+  letter-spacing:.08em;margin:0;font-size:32px;
+}
 .brand p{color:var(--muted);margin:7px 0 0}
-.tag{display:inline-block;border:1px solid #806d45;color:#ead6a6;border-radius:30px;padding:6px 12px;font-size:12px;margin-top:12px}
-.card{background:linear-gradient(160deg,#1d302b,#17231f);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}
+.tag{
+  display:inline-block;border:1px solid #806d45;
+  color:#ead6a6;border-radius:30px;padding:6px 12px;
+  font-size:12px;margin-top:12px;
+}
+.card{
+  background:linear-gradient(160deg,#1d302b,#17231f);
+  border:1px solid var(--line);border-radius:20px;
+  padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003;
+}
 h2{font-size:17px;margin:0 0 12px}
-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
-input{width:100%;background:#0e1815;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--ink);font:inherit}
-button{border:0;border-radius:13px;padding:13px 16px;background:var(--gold);color:#17211d;font-weight:700;font:inherit;cursor:pointer}
-  <div class="card">
-  <h2>Alterar minha senha</h2>
-  <label for="newPassword">Nova senha</label>
-  <input id="newPassword" type="password" minlength="6" autocomplete="new-password">
-  <label for="confirmPassword">Confirmar nova senha</label>
-  <input id="confirmPassword" type="password" minlength="6" autocomplete="new-password">
-  <button class="wide" id="changePassword" type="button">Salvar nova senha</button>
-  <div class="status" id="passwordStatus" role="status"></div>
-</div>
-button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+label{
+  display:block;color:var(--muted);
+  font-size:13px;margin:12px 0 6px;
+}
+input{
+  width:100%;background:#0e1815;border:1px solid var(--line);
+  border-radius:12px;padding:13px;color:var(--ink);font:inherit;
+}
+button{
+  border:0;border-radius:13px;padding:13px 16px;
+  background:var(--gold);color:#17211d;
+  font-weight:700;font:inherit;cursor:pointer;
+}
+button.secondary{
+  background:var(--panel2);color:var(--ink);
+  border:1px solid var(--line);
+}
 button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible{
+  outline:2px solid var(--gold);outline-offset:3px;
+}
 .wide{width:100%;margin-top:12px}
 .hidden{display:none!important}
 .hint{color:var(--muted);font-size:12px;line-height:1.5}
 .greeting{color:#ead6a6;font-family:Georgia,serif;font-size:21px}
-.chat{height:300px;overflow:auto;background:#0d1714;border:1px solid var(--line);border-radius:14px;padding:12px}
-.bubble{max-width:88%;padding:11px 13px;border-radius:14px;margin:8px 0;line-height:1.45;white-space:pre-wrap}
+.chat{
+  height:300px;overflow:auto;background:#0d1714;
+  border:1px solid var(--line);border-radius:14px;padding:12px;
+}
+.bubble{
+  max-width:88%;padding:11px 13px;border-radius:14px;
+  margin:8px 0;line-height:1.45;white-space:pre-wrap;
+}
 .joca{background:#233a32;border:1px solid #385448}
 .you{background:#3a3528;margin-left:auto}
 .compose{display:flex;gap:8px;margin-top:10px}
@@ -46,69 +89,117 @@ button:disabled{opacity:.5;cursor:wait}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
 .footer{text-align:center;color:#87978e;font-size:11px;padding:16px 8px}
-.status{color:#ead6a6;font-size:13px;min-height:20px;margin-top:10px}
+.status{
+  color:#ead6a6;font-size:13px;
+  min-height:20px;margin-top:10px;
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header class="brand">
-<div class="mark">✦</div>
-<h1>EMANUEL</h1>
-<p>Seu espaço de conversa</p>
-<div class="tag">Seu parceiro aqui dentro: JOCA</div>
+  <div class="mark">✦</div>
+  <h1>EMANUEL</h1>
+  <p>Seu espaço de conversa</p>
+  <div class="tag">Seu parceiro aqui dentro: JOCA</div>
 </header>
 
 <section class="card" id="login">
-<h2>Entrada do Emanuel</h2>
-<p class="hint">Entre com o e-mail e a senha da sua conta cadastrada no Emanuel.</p>
-<form id="loginForm">
-<label for="email">Seu e-mail</label>
-<input id="email" type="email" autocomplete="username" required>
-<label for="password">Sua senha</label>
-<input id="password" type="password" autocomplete="current-password" required>
-<button class="wide" id="enter" type="submit">Entrar no Emanuel</button>
-</form>
-<div class="status" id="loginStatus" role="status"></div>
+  <h2>Entrada do Emanuel</h2>
+  <p class="hint">Entre com o e-mail e a senha da sua conta cadastrada no Emanuel.</p>
+
+  <form id="loginForm">
+    <label for="email">Seu e-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Sua senha</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button class="wide" id="enter" type="submit">Entrar no Emanuel</button>
+  </form>
+
+  <div class="status" id="loginStatus" role="status" aria-live="polite"></div>
 </section>
 
 <section class="card hidden" id="workspace">
-<div class="greeting" id="hello">Olá!</div>
-<p class="hint" id="account"></p>
-<p class="hint">Eu sou o Joca. Como posso ajudar?</p>
-<div class="row" style="margin:14px 0">
-<button class="secondary" data-greet="Quem como Deus?">Quem como Deus?</button>
-<button class="secondary" data-greet="Salve Maria!">Salve Maria!</button>
-</div>
-<div class="chat" id="chat" aria-live="polite">
-<div class="bubble joca">Olá! Estou aqui. Minha conexão com a inteligência artificial será ativada em uma próxima etapa.</div>
-</div>
-<form class="compose" id="sendForm">
-<input id="message" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem">
-<button type="submit">Enviar</button>
-</form>
-<p class="hint">Esta etapa ativa sua entrada segura. As respostas ainda são demonstrativas; a inteligência artificial e a memória de 72 horas serão integradas depois.</p>
-<button class="secondary wide" id="exit">Sair da conta</button>
+  <div class="greeting" id="hello">Olá!</div>
+  <p class="hint" id="account"></p>
+  <p class="hint">Eu sou o Joca. Como posso ajudar?</p>
+
+  <div class="row" style="margin:14px 0">
+    <button class="secondary" type="button" data-greet="Quem como Deus?">Quem como Deus?</button>
+    <button class="secondary" type="button" data-greet="Salve Maria!">Salve Maria!</button>
+  </div>
+
+  <div class="chat" id="chat" aria-live="polite">
+    <div class="bubble joca">
+      Olá! Estou aqui. Minha conexão com a inteligência artificial será ativada em uma próxima etapa.
+    </div>
+  </div>
+
+  <form class="compose" id="sendForm">
+    <input id="message" placeholder="Escreva sua mensagem..." autocomplete="off" aria-label="Mensagem">
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p class="hint">
+    Esta etapa ativa sua entrada segura. As respostas ainda são demonstrativas;
+    a inteligência artificial e a memória de 72 horas serão integradas depois.
+  </p>
+
+  <section class="card" id="passwordCard">
+    <h2>Alterar minha senha</h2>
+    <p class="hint">Escolha uma nova senha para sua conta.</p>
+
+    <form id="passwordForm">
+      <label for="newPassword">Nova senha</label>
+      <input id="newPassword" type="password" minlength="6"
+        autocomplete="new-password" required>
+
+      <label for="confirmPassword">Confirmar nova senha</label>
+      <input id="confirmPassword" type="password" minlength="6"
+        autocomplete="new-password" required>
+
+      <button class="wide" id="changePassword" type="submit">
+        Salvar nova senha
+      </button>
+    </form>
+
+    <div class="status" id="passwordStatus" role="status" aria-live="polite"></div>
+  </section>
+
+  <button class="secondary wide" id="exit" type="button">Sair da conta</button>
+  <div class="status" id="exitStatus" role="status"></div>
 </section>
 
 <section class="card">
-<h2>Saudações do Joca</h2>
-<p class="hint">“Quem como Deus?” — “Ninguém como Deus!”</p>
-<p class="hint">“Salve Maria!” — “Salve Maria!”</p>
+  <h2>Saudações do Joca</h2>
+  <p class="hint">“Quem como Deus?” — “Ninguém como Deus!”</p>
+  <p class="hint">“Salve Maria!” — “Salve Maria!”</p>
 </section>
+
 <div class="footer">Emanuel • Joca</div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+"use strict";
+
+// CONFIGURAÇÃO DO SUPABASE
 const SUPABASE_URL = "https://nhqpivbfeqzmfsmidqjf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tmi_LI_M8ZvkhXR2Tr0TJQ_lMkq8aQv";
 
-const $ = s => document.querySelector(s);
+// ELEMENTOS DA PÁGINA
+const $ = selector => document.querySelector(selector);
+
 const login = $("#login");
 const workspace = $("#workspace");
 const loginStatus = $("#loginStatus");
 
-let supabaseClient;
+let supabaseClient = null;
 
 function greeting(){
   const h = new Date().getHours();
@@ -116,136 +207,221 @@ function greeting(){
 }
 
 function addBubble(text, who){
-  const b = document.createElement("div");
-  b.className = "bubble " + who;
-  b.textContent = text;
-  $("#chat").appendChild(b);
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + who;
+  bubble.textContent = text;
+
+  $("#chat").appendChild(bubble);
   $("#chat").scrollTop = $("#chat").scrollHeight;
 }
 
 function showWorkspace(user){
   login.classList.add("hidden");
   workspace.classList.remove("hidden");
+
   $("#hello").textContent = greeting();
   $("#account").textContent = "Conta autenticada: " + user.email;
+
   loginStatus.textContent = "";
 }
 
 function showLogin(){
   workspace.classList.add("hidden");
   login.classList.remove("hidden");
+
   $("#password").value = "";
 }
 
+// INICIALIZAÇÃO DO SUPABASE
 async function start(){
-  if (!window.supabase) {
-    loginStatus.textContent = "Não foi possível carregar o serviço. Atualize a página.";
-    return;
+  const enterButton = $("#enter");
+
+  try{
+    if(!window.supabase){
+      loginStatus.textContent =
+        "Não foi possível carregar o serviço. Atualize a página.";
+      return;
+    }
+
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    enterButton.disabled = true;
+
+    const {data, error} = await supabaseClient.auth.getSession();
+
+    if(error){
+      loginStatus.textContent =
+        "Não foi possível verificar a sessão. Tente novamente.";
+      return;
+    }
+
+    if(data.session){
+      showWorkspace(data.session.user);
+    }
+
+  }catch(error){
+    loginStatus.textContent =
+      "Erro ao iniciar o Emanuel. Atualize a página e tente novamente.";
+  }finally{
+    enterButton.disabled = false;
   }
-
-  if (SUPABASE_URL.includes("COLE_AQUI") ||
-      SUPABASE_PUBLISHABLE_KEY.includes("COLE_AQUI")) {
-    loginStatus.textContent = "Falta configurar o endereço e a chave pública do Supabase no código.";
-    return;
-  }
-
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
-
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (error) {
-    loginStatus.textContent = "Não foi possível verificar a sessão. Tente novamente.";
-    return;
-  }
-
-  if (data.session) showWorkspace(data.session.user);
 }
 
-$("#loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!supabaseClient) return;
+// ENTRAR NO EMANUEL
+$("#loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if(!supabaseClient){
+    loginStatus.textContent =
+      "O serviço ainda está carregando. Aguarde um instante e tente novamente.";
+    return;
+  }
 
   const button = $("#enter");
   button.disabled = true;
   loginStatus.textContent = "Verificando seu acesso...";
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: $("#email").value.trim(),
-    password: $("#password").value
-  });
+  try{
+    const {data, error} = await supabaseClient.auth.signInWithPassword({
+      email: $("#email").value.trim(),
+      password: $("#password").value
+    });
 
-  button.disabled = false;
+    if(error){
+      loginStatus.textContent =
+        "Não foi possível entrar. Confira seu e-mail e sua senha.";
+      return;
+    }
 
-  if (error) {
-    loginStatus.textContent = "Não foi possível entrar. Confira seu e-mail e sua senha.";
-    return;
+    showWorkspace(data.user);
+
+  }catch(error){
+    loginStatus.textContent =
+      "Falha na conexão. Verifique sua internet e tente novamente.";
+  }finally{
+    button.disabled = false;
   }
-
-  showWorkspace(data.user);
 });
 
+// SAIR DA CONTA
 $("#exit").addEventListener("click", async () => {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) {
-    alert("Não foi possível encerrar a sessão. Tente novamente.");
-    return;
+  const button = $("#exit");
+  const status = $("#exitStatus");
+
+  if(!supabaseClient) return;
+
+  button.disabled = true;
+  status.textContent = "Encerrando sua sessão...";
+
+  try{
+    const {error} = await supabaseClient.auth.signOut();
+
+    if(error){
+      status.textContent =
+        "Não foi possível encerrar a sessão. Tente novamente.";
+      return;
+    }
+
+    showLogin();
+    status.textContent = "";
+
+  }catch(error){
+    status.textContent = "Erro ao encerrar a sessão.";
+  }finally{
+    button.disabled = false;
   }
-  showLogin();
 });
-  $("#changePassword").addEventListener("click", async () => {
+
+// ALTERAR SENHA
+$("#passwordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
   const password = $("#newPassword").value;
   const confirmation = $("#confirmPassword").value;
+  const button = $("#changePassword");
   const status = $("#passwordStatus");
 
-  if (password.length < 6) {
-    status.textContent = "A senha precisa ter pelo menos 6 caracteres.";
+  if(!supabaseClient){
+    status.textContent = "Serviço indisponível. Atualize a página.";
     return;
   }
 
-  if (password !== confirmation) {
+  if(password.length < 6){
+    status.textContent =
+      "A senha precisa ter pelo menos 6 caracteres.";
+    return;
+  }
+
+  if(password !== confirmation){
     status.textContent = "As senhas não são iguais.";
     return;
   }
 
+  button.disabled = true;
   status.textContent = "Atualizando sua senha...";
 
-  const { error } = await supabaseClient.auth.updateUser({
-    password: password
-  });
+  try{
+    const {error} = await supabaseClient.auth.updateUser({
+      password: password
+    });
 
-  if (error) {
-    status.textContent = "Não foi possível atualizar: " + error.message;
-    return;
+    if(error){
+      status.textContent =
+        "Não foi possível atualizar a senha: " + error.message;
+      return;
+    }
+
+    $("#newPassword").value = "";
+    $("#confirmPassword").value = "";
+
+    status.textContent = "Senha alterada com sucesso!";
+
+  }catch(error){
+    status.textContent =
+      "Falha na conexão. Tente novamente.";
+  }finally{
+    button.disabled = false;
   }
-
-  $("#newPassword").value = "";
-  $("#confirmPassword").value = "";
-  status.textContent = "Senha alterada com sucesso!";
 });
 
-document.querySelectorAll("[data-greet]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const phrase = btn.dataset.greet;
+// SAUDAÇÕES
+document.querySelectorAll("[data-greet]").forEach(button => {
+  button.addEventListener("click", () => {
+    const phrase = button.dataset.greet;
+
     addBubble(phrase, "you");
+
     addBubble(
-      phrase === "Quem como Deus?" ? "Ninguém como Deus!" : "Salve Maria!",
+      phrase === "Quem como Deus?"
+        ? "Ninguém como Deus!"
+        : "Salve Maria!",
       "joca"
     );
   });
 });
 
-$("#sendForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const value = $("#message").value.trim();
-  if (!value) return;
+// ENVIO DE MENSAGENS
+$("#sendForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const input = $("#message");
+  const value = input.value.trim();
+
+  if(!value) return;
+
   addBubble(value, "you");
-  $("#message").value = "";
-  addBubble("Recebi sua mensagem! Minha conexão com a inteligência artificial será ativada na próxima etapa.", "joca");
+  input.value = "";
+
+  addBubble(
+    "Recebi sua mensagem! Minha conexão com a inteligência artificial será ativada na próxima etapa.",
+    "joca"
+  );
 });
 
+// INICIAR A APLICAÇÃO
 start();
 </script>
 </body>
