@@ -1,4 +1,3 @@
-
 {
   "name": "Emanuel — Joca",
   "short_name": "Emanuel",
@@ -8,5 +7,13 @@
   "display": "standalone",
   "background_color": "#101a18",
   "theme_color": "#172b27",
-  "description": "Seu assistente pessoal Emanuel."
+  "description": "Seu assistente pessoal Emanuel.",
+  "icons": [
+    {
+      "src": "./icone-emanuel.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
