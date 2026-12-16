@@ -177,6 +177,7 @@ button:focus-visible,input:focus-visible{
    
   </form>
 <button id="micButton" class="secondary" type="button">🎙️</button>
+<button id="liveVoiceButton" class="secondary" type="button">🎧 Conversar com Joca</button>
 <button id="sendButton" type="submit">Enviar</button>
   <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">
   Toque no microfone para falar. As respostas serão lidas em voz alta.
@@ -526,6 +527,189 @@ if(SpeechRecognition){
   voiceStatus.textContent =
     "Reconhecimento de voz indisponível neste navegador.";
 }
+  // CONVERSA EM TEMPO REAL COM EMANUEL
+const liveVoiceButton = $("#liveVoiceButton");
+
+let livePeer = null;
+let liveMicrophone = null;
+let liveEvents = null;
+let liveAudio = null;
+let liveSessionReady = false;
+let liveClosing = false;
+
+function stopLiveVoice(message = "Conversa por voz encerrada.") {
+  const peer = livePeer;
+  const microphone = liveMicrophone;
+  const events = liveEvents;
+  const audio = liveAudio;
+
+  livePeer = null;
+  liveMicrophone = null;
+  liveEvents = null;
+  liveAudio = null;
+  liveSessionReady = false;
+  liveClosing = false;
+
+  microphone?.getTracks().forEach(track => track.stop());
+  events?.close();
+  peer?.close();
+
+  if (audio) audio.srcObject = null;
+
+  liveVoiceButton.disabled = false;
+  liveVoiceButton.textContent = "🎧 Conversar com Joca";
+  voiceStatus.textContent = message;
+}
+
+liveVoiceButton.addEventListener("click", async () => {
+  if (livePeer) {
+    if (liveSessionReady && liveEvents?.readyState === "open") {
+      liveClosing = true;
+      liveVoiceButton.disabled = true;
+      voiceStatus.textContent = "Encerrando conversa...";
+      liveEvents.send(JSON.stringify({ type: "session.close" }));
+
+      setTimeout(() => {
+        if (livePeer) stopLiveVoice();
+      }, 5000);
+    } else {
+      stopLiveVoice();
+    }
+    return;
+  }
+
+  if (!supabaseClient) {
+    voiceStatus.textContent = "O Emanuel ainda está carregando. Tente novamente.";
+    return;
+  }
+
+  liveVoiceButton.disabled = true;
+  voiceStatus.textContent = "Pedindo acesso ao microfone...";
+
+  try {
+    const connection = new RTCPeerConnection();
+    livePeer = connection;
+
+    liveAudio = new Audio();
+    liveAudio.autoplay = true;
+
+    connection.addEventListener("track", event => {
+      liveAudio.srcObject = new MediaStream([event.track]);
+      liveAudio.play().catch(() => {
+        voiceStatus.textContent = "Toque na tela para liberar o áudio do Joca.";
+      });
+    });
+
+    liveMicrophone = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    liveMicrophone.getAudioTracks().forEach(track => {
+      connection.addTrack(track, liveMicrophone);
+    });
+
+    liveEvents = connection.createDataChannel("oai-events");
+
+    liveEvents.addEventListener("message", ({ data }) => {
+      let event;
+
+      try {
+        event = JSON.parse(data);
+      } catch {
+        return;
+      }
+
+      if (event.type === "session.started") {
+        liveSessionReady = true;
+        liveVoiceButton.disabled = false;
+        liveVoiceButton.textContent = "⏹ Encerrar conversa";
+        voiceStatus.textContent = "Joca está ouvindo. Pode falar!";
+      } else if (event.type === "session.closed") {
+        stopLiveVoice();
+      } else if (event.type === "error") {
+        voiceStatus.textContent = "A conexão de voz informou um erro.";
+      }
+    });
+
+    liveEvents.addEventListener("close", () => {
+      if (livePeer && !liveClosing) {
+        stopLiveVoice("A conexão de voz foi encerrada.");
+      }
+    });
+
+    const offer = await connection.createOffer();
+    await connection.setLocalDescription(offer);
+
+    if (connection.iceGatheringState !== "complete") {
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          connection.removeEventListener(
+            "icegatheringstatechange",
+            onState
+          );
+          reject(new Error("Tempo esgotado ao preparar a conexão."));
+        }, 10000);
+
+        function onState() {
+          if (connection.iceGatheringState !== "complete") return;
+
+          clearTimeout(timeout);
+          connection.removeEventListener(
+            "icegatheringstatechange",
+            onState
+          );
+          resolve();
+        }
+
+        connection.addEventListener(
+          "icegatheringstatechange",
+          onState
+        );
+
+        onState();
+      });
+    }
+
+    const sdp = connection.localDescription?.sdp;
+
+    if (!sdp) {
+      throw new Error("Não foi possível preparar o áudio.");
+    }
+
+    voiceStatus.textContent = "Conectando Emanuel...";
+
+    const { data, error } = await supabaseClient.functions.invoke(
+      "emanuel-voice-session",
+      { body: { sdp } }
+    );
+
+    if (error) throw error;
+
+    if (!data?.transport?.sdp) {
+      throw new Error(
+        data?.error || "Resposta inválida do servidor."
+      );
+    }
+
+    await connection.setRemoteDescription({
+      type: "answer",
+      sdp: data.transport.sdp
+    });
+
+  } catch (error) {
+    console.error("Erro na voz em tempo real:", error);
+
+    stopLiveVoice(
+      "Não foi possível iniciar a voz: " +
+      (error?.message || "erro desconhecido")
+    );
+
+  } finally {
+    if (!livePeer) {
+      liveVoiceButton.disabled = false;
+    }
+  }
+});
   // SAUDAÇÕES
 document.querySelectorAll("[data-greet]").forEach(button => {
   button.addEventListener("click", () => {
